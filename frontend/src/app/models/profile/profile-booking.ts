@@ -1,4 +1,4 @@
-import { CreatedEventsProfile } from './event/created-events-profile';
+import { CreatedEventsProfile } from '../event/created-events-profile';
 
 export interface ProfileBooking {
   id: string;

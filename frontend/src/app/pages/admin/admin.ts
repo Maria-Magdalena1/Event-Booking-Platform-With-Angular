@@ -1,7 +1,7 @@
 import { Component, signal, inject } from '@angular/core';
 import { Location, DecimalPipe } from '@angular/common';
 import { AnalyticsService } from '../../services/analytics.service';
-import { SeatWarning } from '../../models/seat-warning';
+import { SeatWarning } from '../../models/profile/seat-warning';
 import { TopEvent } from '../../models/event/top-event';
 
 @Component({

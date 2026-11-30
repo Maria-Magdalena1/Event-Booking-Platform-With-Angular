@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Booking } from '../models/booking/booking';
 import { BookingConfirmationResponse } from '../models/booking/booking-confirmation-response';
-import { ProfileBooking } from '../models/profile-booking';
+import { ProfileBooking } from '../models/profile/profile-booking';
 import { BookingRequest } from '../models/booking/booking-request';
 
 @Injectable({
