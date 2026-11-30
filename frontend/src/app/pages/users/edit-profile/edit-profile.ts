@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -14,7 +14,7 @@ import { UserService } from '../../../services/user.service';
   templateUrl: './edit-profile.html',
   styleUrl: './edit-profile.css',
 })
-export class EditProfile implements OnInit {
+export class EditProfile {
   user = signal<EditProfileUser | null>(null);
 
   profileModel = signal({
@@ -24,6 +24,13 @@ export class EditProfile implements OnInit {
   });
 
   errorMessage = signal('');
+
+  private userService = inject(UserService);
+  private router = inject(Router);
+
+  constructor() {
+    this.loadProfile();
+  }
 
   profileForm = form(
     this.profileModel,
@@ -80,15 +87,6 @@ export class EditProfile implements OnInit {
       },
     },
   );
-
-  constructor(
-    private userService: UserService,
-    private router: Router,
-  ) {}
-
-  ngOnInit(): void {
-    this.loadProfile();
-  }
 
   loadProfile(): void {
     this.userService.getProfile().subscribe({

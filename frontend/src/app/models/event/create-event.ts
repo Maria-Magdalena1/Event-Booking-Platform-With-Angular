@@ -1,6 +1,5 @@
-import { Event } from './event';
-
-export interface CreateEvent extends Pick<Event, 'name'> {
+export interface CreateEvent {
+  name: string;
   description: string;
   startDate: string;
   endDate: string;

@@ -1,8 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-
 import { Booking } from '../../../models/booking/booking';
 import { BookingService } from '../../../services/booking.service';
 
@@ -21,10 +20,8 @@ export class Confirmation implements OnInit {
 
   private bookingId = '';
 
-  constructor(
-    private route: ActivatedRoute,
-    private bookingService: BookingService,
-  ) {}
+  private route = inject(ActivatedRoute);
+  private bookingService = inject(BookingService);
 
   async ngOnInit(): Promise<void> {
     this.bookingId = this.route.snapshot.paramMap.get('id') || '';

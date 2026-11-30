@@ -1,10 +1,10 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormRoot, FormField, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
 
-import {BookingEvent} from '../../../models/event/booking-event';
+import { BookingEvent } from '../../../models/event/booking-event';
 import { Booking } from '../../../models/booking/booking';
 import { BookingRequest } from '../../../models/booking/booking-request';
 
@@ -30,6 +30,11 @@ export class Form implements OnInit {
   backUrl = '/events';
 
   private eventId = '';
+
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private eventService = inject(EventService);
+  private bookingService = inject(BookingService);
 
   bookingForm = form(
     this.bookingRequest,
@@ -95,13 +100,6 @@ export class Form implements OnInit {
     },
   );
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private eventService: EventService,
-    private bookingService: BookingService,
-  ) {}
-
   ngOnInit(): void {
     this.eventId = this.route.snapshot.paramMap.get('eventId') || '';
 
@@ -119,7 +117,9 @@ export class Form implements OnInit {
   }
   async loadEvent(): Promise<void> {
     try {
-      const event = await firstValueFrom(this.eventService.getEventById<BookingEvent>(this.eventId));
+      const event = await firstValueFrom(
+        this.eventService.getEventById<BookingEvent>(this.eventId),
+      );
 
       this.event.set(event);
     } catch (error) {

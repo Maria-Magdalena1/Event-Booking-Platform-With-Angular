@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { form, FormField, FormRoot, required, minLength, maxLength } from '@angular/forms/signals';
 import { RegisterRequest } from '../../models/user/register-request';
@@ -23,10 +23,8 @@ export class Register {
   errorMessage = signal('');
   registrationSuccessful = signal('');
 
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-  ) {}
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   registerForm = form(
     this.registerRequest,

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
@@ -18,7 +18,7 @@ import { ProfileBooking } from '../../../models/profile-booking';
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
-export class Profile implements OnInit {
+export class Profile {
   user = signal<User | null>(null);
 
   isAdmin = signal(false);
@@ -31,14 +31,13 @@ export class Profile implements OnInit {
 
   errorMessage = signal('');
 
-  constructor(
-    private userService: UserService,
-    private eventService: EventService,
-    private bookingService: BookingService,
-    private authService: AuthService,
-    private router: Router,
-  ) {}
-  ngOnInit(): void {
+  private userService = inject(UserService);
+  private eventService = inject(EventService);
+  private bookingService = inject(BookingService);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  constructor() {
     this.loadProfile();
   }
 
@@ -87,8 +86,7 @@ export class Profile implements OnInit {
   loadAllUsers(): void {
     this.userService.getAllUsers().subscribe({
       next: (users) => {
-        this.allUsers.set(
-          users.filter((user) => user.id !== this.user()?.id));
+        this.allUsers.set(users.filter((user) => user.id !== this.user()?.id));
       },
       error: (error) => {
         console.error('Could not load users.', error);

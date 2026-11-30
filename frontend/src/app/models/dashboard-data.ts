@@ -1,15 +1,12 @@
+import {TopEvent} from './event/top-event';
+import {SeatWarning} from './seat-warning';
+
 export interface DashboardData {
   totalUsers:number;
   totalEvents:number;
   totalBookings:number;
   totalRevenue:number;
-  topEvents:{
-    name:string;
-    totalSeatsBooked:number;
-  }[];
+  topEvents:TopEvent[];
 
-  seatWarnings: {
-    eventName:string;
-    freeSeats:number;
-  }[];
+  seatWarnings: SeatWarning[];
 }

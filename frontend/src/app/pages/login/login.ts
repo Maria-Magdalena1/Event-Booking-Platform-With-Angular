@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { form, FormField, FormRoot,required} from '@angular/forms/signals';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { AuthService } from '../../services/auth.service';
 import { LoginRequest } from '../../models/user/login-request';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -8,7 +8,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterLink, FormField,FormRoot],
+  imports: [RouterLink, FormField, FormRoot],
   templateUrl: './login.html',
   styleUrl: '../../shared/event-register-login-form.css',
 })
@@ -20,15 +20,12 @@ export class Login {
 
   errorMessage = signal('');
 
-  constructor(
-    private authService: AuthService,
-    private router: Router
-  ) {
-  }
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   loginForm = form(
     this.loginRequest,
-    (path)=>{
+    (path) => {
       required(path.username);
       required(path.password);
     },
@@ -42,14 +39,12 @@ export class Login {
               console.log('Login successful!', response);
               void this.router.navigate(['/events']);
             },
-            error: (error:HttpErrorResponse) => {
-              this.errorMessage.set(
-                error.error?.message || 'Invalid username or password'
-              );
+            error: (error: HttpErrorResponse) => {
+              this.errorMessage.set(error.error?.message || 'Invalid username or password');
             },
           });
-        }
-      }
-    }
+        },
+      },
+    },
   );
 }

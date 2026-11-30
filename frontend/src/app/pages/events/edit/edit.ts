@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -31,6 +31,10 @@ export class Edit implements OnInit {
   });
 
   private eventId = '';
+
+  private eventService = inject(EventService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   eventForm = form(
     this.eventRequest,
@@ -86,12 +90,6 @@ export class Edit implements OnInit {
     },
   );
 
-  constructor(
-    private eventService: EventService,
-    private route: ActivatedRoute,
-    private router: Router,
-  ) {}
-
   ngOnInit(): void {
     this.eventId = this.route.snapshot.paramMap.get('id') || '';
 
@@ -104,7 +102,9 @@ export class Edit implements OnInit {
 
   async loadEvent(): Promise<void> {
     try {
-      const loadedEvent = await firstValueFrom<EditEvent>(this.eventService.getEventById(this.eventId));
+      const loadedEvent = await firstValueFrom<EditEvent>(
+        this.eventService.getEventById(this.eventId),
+      );
 
       const eventData: EditEvent = {
         name: loadedEvent.name,

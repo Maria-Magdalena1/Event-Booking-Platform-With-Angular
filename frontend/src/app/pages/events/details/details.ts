@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
@@ -20,10 +20,8 @@ export class Details implements OnInit {
 
   private eventId = '';
 
-  constructor(
-    private eventService: EventService,
-    private route: ActivatedRoute,
-  ) {}
+  private eventService = inject(EventService);
+  private route = inject(ActivatedRoute);
 
   ngOnInit(): void {
     this.eventId = this.route.snapshot.params['id'];

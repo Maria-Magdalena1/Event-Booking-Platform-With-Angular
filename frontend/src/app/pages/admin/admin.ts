@@ -1,7 +1,8 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { Location } from '@angular/common';
-import { DecimalPipe } from '@angular/common';
+import { Component, signal, inject } from '@angular/core';
+import { Location, DecimalPipe } from '@angular/common';
 import { AnalyticsService } from '../../services/analytics.service';
+import { SeatWarning } from '../../models/seat-warning';
+import { TopEvent } from '../../models/event/top-event';
 
 @Component({
   selector: 'app-admin',
@@ -10,30 +11,20 @@ import { AnalyticsService } from '../../services/analytics.service';
   templateUrl: './admin.html',
   styleUrl: './admin.css',
 })
-export class Admin implements OnInit {
+export class Admin {
   totalUsers = signal(0);
   totalEvents = signal(0);
   totalBookings = signal(0);
   totalRevenue = signal(0);
 
-  topEvents = signal<
-    {
-      name: string;
-      totalSeatsBooked: number;
-    }[]
-  >([]);
+  topEvents = signal<TopEvent[]>([]);
 
-  seatWarnings = signal<
-    {
-      eventName: string;
-      freeSeats: number;
-    }[]
-  >([]);
+  seatWarnings = signal<SeatWarning[]>([]);
 
-  constructor(private location: Location,
-              private analyticsService: AnalyticsService,) {}
+  private location = inject(Location);
+  private analyticsService = inject(AnalyticsService);
 
-  ngOnInit(): void {
+  constructor() {
     this.loadDashboard();
   }
 
@@ -50,7 +41,7 @@ export class Admin implements OnInit {
       },
       error: (error) => {
         console.error('Could not load dashboard.', error);
-      }
+      },
     });
   }
 

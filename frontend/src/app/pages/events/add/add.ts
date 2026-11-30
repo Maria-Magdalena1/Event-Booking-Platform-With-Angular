@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
@@ -31,6 +31,9 @@ export class Add {
 
   errors = signal<Record<string, string>>({});
   isGeneratingDescription = signal(false);
+
+  private router = inject(Router);
+  private eventService = inject(EventService);
 
   eventForm = form(
     this.eventRequest,
@@ -80,11 +83,6 @@ export class Add {
       },
     },
   );
-
-  constructor(
-    private router: Router,
-    private eventService: EventService,
-  ) {}
 
   async generateDescription(): Promise<void> {
     const title = this.eventRequest().name.trim();

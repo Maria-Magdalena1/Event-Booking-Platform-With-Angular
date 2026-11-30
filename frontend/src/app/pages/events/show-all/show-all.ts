@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { EventView } from '../../../models/event/event-view';
@@ -12,22 +12,20 @@ import { AuthService } from '../../../services/auth.service';
   templateUrl: './show-all.html',
   styleUrl: './show-all.css',
 })
-export class ShowAll implements OnInit {
+export class ShowAll {
   events = signal<EventView[]>([]);
 
   successMessage = signal('');
   errorMessage = signal('');
 
-  constructor(
-    private eventService: EventService,
-    private authService: AuthService,
-  ) {}
+  private eventService = inject(EventService);
+  private authService = inject(AuthService);
 
   isAuthenticated(): boolean {
     return this.authService.isAuthenticated();
   }
 
-  ngOnInit(): void {
+  constructor() {
     this.loadEvents();
   }
 
@@ -45,7 +43,7 @@ export class ShowAll implements OnInit {
   deleteEvent(id: string): void {
     this.eventService.deleteEvent(id).subscribe({
       next: () => {
-        this.events.update(events => events.filter(event => event.id !== id));
+        this.events.update((events) => events.filter((event) => event.id !== id));
 
         this.successMessage.set('Event deleted successfully.');
         this.errorMessage.set('');
