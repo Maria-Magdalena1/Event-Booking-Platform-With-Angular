@@ -18,19 +18,20 @@ export class Navbar implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.isAuthenticated=this.authService.isAuthenticated();
+    this.isAuthenticated = this.authService.isAuthenticated();
   }
 
-  logout():void {
+  logout(): void {
     this.authService.logout().subscribe({
-      next:()=>{
-        this.isAuthenticated=false;
+      next: () => {
+        this.isAuthenticated = false;
 
         //da sochi kum / samo
         this.router.navigate(['/login']);
-      },error:(error)=>{
-        console.error('Logout failed.',error);
-      }
-    })
+      },
+      error: (error) => {
+        console.error('Logout failed.', error);
+      },
+    });
   }
 }

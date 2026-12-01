@@ -5,12 +5,7 @@
     <form [formRoot]="eventForm">
       <div class="mb-3">
         <label for="name" class="form-label">CreatedEventsProfile Name</label>
-        <input
-          id="name"
-          type="text"
-          class="form-control"
-          [formField]="eventForm.name"
-        />
+        <input id="name" type="text" class="form-control" [formField]="eventForm.name" />
 
         @if (eventForm.name().invalid() && eventForm.name().touched()) {
           <div class="text-danger">Event name is required.</div>
@@ -19,46 +14,29 @@
 
       <div class="mb-3">
         <label for="description" class="form-label">Description</label>
-        <textarea
-          id="description"
-          class="form-control"
-          [formField]="eventForm.description"
-        >
+        <textarea id="description" class="form-control" [formField]="eventForm.description">
         </textarea>
 
         @if (errors()['description']) {
           <div class="text-danger">{{ errors()['description'] }}</div>
         }
-
       </div>
 
       <div class="mb-3">
         <label for="venue" class="form-label">Venue</label>
-        <input
-          id="venue"
-          type="text"
-          [formField]="eventForm.venue"
-          class="form-control"
-        />
+        <input id="venue" type="text" [formField]="eventForm.venue" class="form-control" />
 
         @if (errors()['venue']) {
           <div class="text-danger">{{ errors()['venue'] }}</div>
         }
-
       </div>
       <div class="mb-3">
         <label for="location" class="form-label">Location</label>
-        <input
-          id="location"
-          type="text"
-          [formField]="eventForm.location"
-          class="form-control"
-        />
+        <input id="location" type="text" [formField]="eventForm.location" class="form-control" />
 
         @if (errors()['location']) {
           <div class="text-danger">{{ errors()['location'] }}</div>
         }
-
       </div>
       <div class="mb-3">
         <label for="price" class="form-label">Price</label>
@@ -111,11 +89,7 @@
 
       <div class="d-flex justify-content-between">
         <a routerLink="/events" class="btn btn-outline-secondary">&lArr; Back</a>
-        <button
-          type="submit"
-          class="btn btn-primary"
-          [disabled]="eventForm().submitting()"
-        >
+        <button type="submit" class="btn btn-primary" [disabled]="eventForm().submitting()">
           {{ eventForm().submitting() ? 'Updating...' : 'Update' }}
         </button>
       </div>

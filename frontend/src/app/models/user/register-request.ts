@@ -1,6 +1,6 @@
-import {LoginRequest} from './login-request';
+import { LoginRequest } from './login-request';
 
-export interface RegisterRequest extends LoginRequest{
+export interface RegisterRequest extends LoginRequest {
   email: string;
   confirmPassword: string;
 }

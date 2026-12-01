@@ -8,16 +8,15 @@
         <form [formRoot]="bookingForm">
           <div class="mb-3">
             <label for="seatsBooked" class="form-label">Number of Seats</label>
-            <input id="seatsBooked"
-                   type="number"
-                   [formField]="bookingForm.seatsBooked"
-                   placeholder="Enter number of seats">
+            <input
+              id="seatsBooked"
+              type="number"
+              [formField]="bookingForm.seatsBooked"
+              placeholder="Enter number of seats"
+            />
 
-            @if (bookingForm.seatsBooked().invalid() &&
-            bookingForm.seatsBooked().touched()) {
-              <div class="text-danger">
-                Please enter a valid number of seats.
-              </div>
+            @if (bookingForm.seatsBooked().invalid() && bookingForm.seatsBooked().touched()) {
+              <div class="text-danger">Please enter a valid number of seats.</div>
             }
 
             @if (errorMessage()) {
@@ -33,8 +32,10 @@
           </div>
 
           <div class="text-center mt-4">
-            <button type="submit" class="btn btn-success btn-lg"
-                    [disabled]="bookingForm().submitting()"
+            <button
+              type="submit"
+              class="btn btn-success btn-lg"
+              [disabled]="bookingForm().submitting()"
             >
               {{ bookingForm().submitting() ? 'Booking...' : 'Book Now' }}
             </button>

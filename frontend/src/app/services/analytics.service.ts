@@ -12,8 +12,6 @@ export class AnalyticsService {
   constructor(private http: HttpClient) {}
 
   getDashboard(): Observable<DashboardData> {
-    return this.http.get<DashboardData>(
-      `${this.apiUrl}/dashboard`
-    );
+    return this.http.get<DashboardData>(`${this.apiUrl}/dashboard`);
   }
 }
