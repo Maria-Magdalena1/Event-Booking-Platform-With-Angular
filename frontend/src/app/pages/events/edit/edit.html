@@ -1,0 +1,100 @@
+<div class="form-container">
+  @if (event()) {
+    <h3 class="text-center mb-4 fw-bold">✏️ Edit Event</h3>
+
+    <form [formRoot]="eventForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">CreatedEventsProfile Name</label>
+        <input id="name" type="text" class="form-control" [formField]="eventForm.name" />
+
+        @if (eventForm.name().invalid() && eventForm.name().touched()) {
+          <div class="text-danger">Event name is required.</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" class="form-control" [formField]="eventForm.description">
+        </textarea>
+
+        @if (errors()['description']) {
+          <div class="text-danger">{{ errors()['description'] }}</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="venue" class="form-label">Venue</label>
+        <input id="venue" type="text" [formField]="eventForm.venue" class="form-control" />
+
+        @if (errors()['venue']) {
+          <div class="text-danger">{{ errors()['venue'] }}</div>
+        }
+      </div>
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input id="location" type="text" [formField]="eventForm.location" class="form-control" />
+
+        @if (errors()['location']) {
+          <div class="text-danger">{{ errors()['location'] }}</div>
+        }
+      </div>
+      <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input
+          id="price"
+          type="number"
+          step="0.01"
+          class="form-control"
+          [formField]="eventForm.price"
+        />
+
+        @if (errors()['price']) {
+          <div class="text-danger">{{ errors()['price'] }}</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="startDate" class="form-label">Start Date</label>
+        <input
+          id="startDate"
+          type="datetime-local"
+          class="form-control"
+          [formField]="eventForm.startDate"
+        />
+
+        @if (errors()['startDate']) {
+          <div class="text-danger">{{ errors()['startDate'] }}</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="endDate" class="form-label">End Date</label>
+        <input
+          id="endDate"
+          type="datetime-local"
+          class="form-control"
+          [formField]="eventForm.endDate"
+        />
+
+        @if (errors()['endDate']) {
+          <div class="text-danger">{{ errors()['endDate'] }}</div>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div class="d-flex justify-content-between">
+        <a routerLink="/events" class="btn btn-outline-secondary">&lArr; Back</a>
+        <button type="submit" class="btn btn-primary" [disabled]="eventForm().submitting()">
+          {{ eventForm().submitting() ? 'Updating...' : 'Update' }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    <p class="text-center">Loading event...</p>
+  }
+</div>
