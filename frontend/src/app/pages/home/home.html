@@ -22,7 +22,7 @@
           <div class="card-body">
             <h5 class="card-title">{{ event.name }}</h5>
 
-            <p class="card-text text-muted">{{ event.location }} • {{ event.date }}</p>
+            <p class="card-text text-muted">{{ event.location }} • {{ event.startDate }}</p>
 
             @if (event.availableSeats == 0) {
               <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>

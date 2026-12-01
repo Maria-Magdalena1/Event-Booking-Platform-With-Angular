@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../services/event.service';
-import { Event } from '../../models/event';
+import { HomeEvent } from '../../models/event/home-event';
 
 @Component({
   selector: 'app-home',
@@ -10,17 +10,17 @@ import { Event } from '../../models/event';
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit {
-  events: Event[] = [];
+export class Home {
+  events: HomeEvent[] = [];
 
-  constructor(private eventService: EventService) {}
+  private eventService = inject(EventService);
 
-  ngOnInit(): void {
+  constructor() {
     this.loadEvents();
   }
 
   loadEvents() {
-    this.eventService.getAllEvents().subscribe({
+    this.eventService.getAllEvents<HomeEvent>().subscribe({
       next: (events) => {
         this.events = events;
       },
