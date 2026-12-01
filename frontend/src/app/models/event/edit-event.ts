@@ -1,5 +1,5 @@
 export interface EditEvent {
-  name:string;
+  name: string;
   description: string;
   venue: string;
   location: string;

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { DashboardData } from '../models/dashboard-data';
+import { DashboardData } from '../models/profile/dashboard-data';
 
 @Injectable({
   providedIn: 'root',
@@ -12,8 +12,6 @@ export class AnalyticsService {
   constructor(private http: HttpClient) {}
 
   getDashboard(): Observable<DashboardData> {
-    return this.http.get<DashboardData>(
-      `${this.apiUrl}/dashboard`
-    );
+    return this.http.get<DashboardData>(`${this.apiUrl}/dashboard`);
   }
 }

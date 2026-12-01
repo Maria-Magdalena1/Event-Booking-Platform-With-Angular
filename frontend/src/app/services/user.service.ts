@@ -22,10 +22,7 @@ export class UserService {
   }
 
   updateProfile(user: EditProfileUser): Observable<User> {
-    return this.http.put<User>(
-      `${this.apiUrl}/user/profile/edit`,
-      user
-    );
+    return this.http.put<User>(`${this.apiUrl}/user/profile/edit`, user);
   }
 
   toggleBlockUser(userId: string): Observable<void> {

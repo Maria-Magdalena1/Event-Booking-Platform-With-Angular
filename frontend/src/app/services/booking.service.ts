@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Booking } from '../models/booking/booking';
 import { BookingConfirmationResponse } from '../models/booking/booking-confirmation-response';
-import { ProfileBooking } from '../models/profile-booking';
+import { ProfileBooking } from '../models/profile/profile-booking';
 import { BookingRequest } from '../models/booking/booking-request';
 
 @Injectable({
@@ -12,11 +12,11 @@ import { BookingRequest } from '../models/booking/booking-request';
 })
 export class BookingService {
   private apiUrl = 'http://localhost:8080/bookings';
-// /analytics/dashboard
+  // /analytics/dashboard
   constructor(private http: HttpClient) {}
 
   getMyBookings(): Observable<ProfileBooking[]> {
-      return this.http.get<ProfileBooking[]>(`${this.apiUrl}/my-bookings`);
+    return this.http.get<ProfileBooking[]>(`${this.apiUrl}/my-bookings`);
   }
 
   createBooking(eventId: string, request: BookingRequest): Observable<Booking> {
@@ -28,9 +28,7 @@ export class BookingService {
   }
 
   getBookingConfirmation(id: string): Observable<BookingConfirmationResponse> {
-    return this.http.get<BookingConfirmationResponse>(
-      `${this.apiUrl}/confirm/${id}`
-    );
+    return this.http.get<BookingConfirmationResponse>(`${this.apiUrl}/confirm/${id}`);
   }
 
   confirmBooking(id: string): Observable<Booking> {

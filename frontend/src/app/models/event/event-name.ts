@@ -1,3 +1,3 @@
-export interface EventName{
-  name:string;
+export interface EventName {
+  name: string;
 }

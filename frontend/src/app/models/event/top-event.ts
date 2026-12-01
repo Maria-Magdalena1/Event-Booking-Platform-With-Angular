@@ -1,4 +1,4 @@
-export interface TopEvent{
+export interface TopEvent {
   name: string;
-  totalSeatsBooked:number;
+  totalSeatsBooked: number;
 }

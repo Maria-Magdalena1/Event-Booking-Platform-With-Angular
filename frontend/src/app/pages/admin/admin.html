@@ -24,7 +24,7 @@
     <div class="col-md-3">
       <div class="card shadow-sm p-4 text-center">
         <h5>Total Revenue</h5>
-        <h2>{{ totalRevenue() | number:'1.2-2' }} лв</h2>
+        <h2>{{ totalRevenue() | number: '1.2-2' }} лв</h2>
       </div>
     </div>
   </div>
@@ -34,10 +34,10 @@
     <div class="table-responsive">
       <table class="table table-hover align-middle">
         <thead>
-        <tr>
-          <th>CreatedEventsProfile</th>
-          <th>Bookings</th>
-        </tr>
+          <tr>
+            <th>CreatedEventsProfile</th>
+            <th>Bookings</th>
+          </tr>
         </thead>
         <tbody>
           @if (topEvents().length === 0) {
@@ -53,8 +53,8 @@
                   <span
                     [class.badge-high]="row.totalSeatsBooked > 15"
                     [class.badge-medium]="row.totalSeatsBooked > 7 && row.totalSeatsBooked <= 15"
-                    [class.badge-low]="row.totalSeatsBooked <= 7">
-
+                    [class.badge-low]="row.totalSeatsBooked <= 7"
+                  >
                     {{ row.totalSeatsBooked }}
                   </span>
                 </td>

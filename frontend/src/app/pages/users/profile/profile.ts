@@ -9,7 +9,7 @@ import { UserService } from '../../../services/user.service';
 import { EventService } from '../../../services/event.service';
 import { BookingService } from '../../../services/booking.service';
 import { AuthService } from '../../../services/auth.service';
-import { ProfileBooking } from '../../../models/profile-booking';
+import { ProfileBooking } from '../../../models/profile/profile-booking';
 
 @Component({
   selector: 'app-profile',

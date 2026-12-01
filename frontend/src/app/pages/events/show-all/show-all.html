@@ -65,47 +65,47 @@
   @if (events().length > 0) {
     <div class="row">
       @for (ev of events(); track ev.id) {
-      <div class="col-md-4 mb-4">
-        <div class="card event-card h-90">
-          <div class="card-body">
-            <h5 class="card-title">{{ ev.name }}</h5>
-            <p><strong>Venue:</strong>{{ ev.venue }}</p>
-            <p><strong>Location:</strong>{{ ev.location }}</p>
-            <p><strong>Price:</strong>{{ ev.price }} lv</p>
+        <div class="col-md-4 mb-4">
+          <div class="card event-card h-90">
+            <div class="card-body">
+              <h5 class="card-title">{{ ev.name }}</h5>
+              <p><strong>Venue:</strong>{{ ev.venue }}</p>
+              <p><strong>Location:</strong>{{ ev.location }}</p>
+              <p><strong>Price:</strong>{{ ev.price }} lv</p>
 
-            @if (ev.canBook) {
-              <a
-                [routerLink]="['/bookings/create', ev.id]"
-                [queryParams]="{ from: '/events' }"
-                class="btn btn-primary w-100 mt-2"
-              >Book Now</a
-              >
-            } @else if (ev.availableSeats === 0) {
-              <span class="text-danger fw-bold">Sold Out</span>
-            } @else {
-              <a [routerLink]="['/events', ev.id]" class="btn btn-primary">Details </a>
-            }
-
-            @if (ev.canEditDelete) {
-              <div class="mt-2">
+              @if (ev.canBook) {
                 <a
-                  [routerLink]="['/events/edit', ev.id]"
-                  class="btn btn-sm btn-outline-secondary me-1"
-                >Edit</a
+                  [routerLink]="['/bookings/create', ev.id]"
+                  [queryParams]="{ from: '/events' }"
+                  class="btn btn-primary w-100 mt-2"
+                  >Book Now</a
                 >
+              } @else if (ev.availableSeats === 0) {
+                <span class="text-danger fw-bold">Sold Out</span>
+              } @else {
+                <a [routerLink]="['/events', ev.id]" class="btn btn-primary">Details </a>
+              }
 
-                <button
-                  class="btn btn-sm btn-outline-danger"
-                  type="button"
-                  (click)="deleteEvent(ev.id)"
-                >
-                  Delete
-                </button>
-              </div>
-            }
+              @if (ev.canEditDelete) {
+                <div class="mt-2">
+                  <a
+                    [routerLink]="['/events/edit', ev.id]"
+                    class="btn btn-sm btn-outline-secondary me-1"
+                    >Edit</a
+                  >
+
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    type="button"
+                    (click)="deleteEvent(ev.id)"
+                  >
+                    Delete
+                  </button>
+                </div>
+              }
+            </div>
           </div>
         </div>
-      </div>
       }
     </div>
   } @else {
