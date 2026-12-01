@@ -45,7 +45,7 @@ export class ShowAll {
       next: () => {
         this.events.update((events) => events.filter((event) => event.id !== id));
 
-        this.successMessage.set('HomeEvent deleted successfully.');
+        this.successMessage.set('Event deleted successfully.');
         this.errorMessage.set('');
       },
       error: (error: HttpErrorResponse) => {
