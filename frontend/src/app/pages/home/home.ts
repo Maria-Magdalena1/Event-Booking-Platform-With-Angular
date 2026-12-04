@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../services/event.service';
 import { HomeEvent } from '../../models/event/home-event';
@@ -11,7 +11,7 @@ import { HomeEvent } from '../../models/event/home-event';
   styleUrl: './home.css',
 })
 export class Home {
-  events: HomeEvent[] = [];
+  events = signal<HomeEvent[]>([]);
 
   private eventService = inject(EventService);
 
@@ -22,7 +22,7 @@ export class Home {
   loadEvents() {
     this.eventService.getAllEvents<HomeEvent>().subscribe({
       next: (events) => {
-        this.events = events;
+        this.events.set(events);
       },
       error: (error) => {
         console.error('Error loading events: ', error);
