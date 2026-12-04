@@ -30,7 +30,7 @@ export class ShowAll {
   }
 
   loadEvents(): void {
-    this.eventService.getAllEvents().subscribe({
+    this.eventService.getAllEvents<EventView>().subscribe({
       next: (events) => {
         this.events.set(events);
       },

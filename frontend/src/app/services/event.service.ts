@@ -21,8 +21,8 @@ export class EventService {
     return this.http.post<Event>(`${this.apiUrl}/add-event`, event);
   }
 
-  getAllEvents(): Observable<EventView[]> {
-    return this.http.get<EventView[]>(this.apiUrl);
+  getAllEvents<T>(): Observable<T[]> {
+    return this.http.get<T[]>(this.apiUrl);
   }
 
   //events/id

@@ -17,12 +17,12 @@
   <div class="container">
     <h2 class="mb-4">Upcoming Events</h2>
     <div class="d-flex flex-wrap justify-content-center gap-4">
-      @for (event of events; track event.id) {
+      @for (event of events(); track event.id) {
         <div class="card" style="width: 18rem">
           <div class="card-body">
             <h5 class="card-title">{{ event.name }}</h5>
 
-            <p class="card-text text-muted">{{ event.location }} • {{ event.date }}</p>
+            <p class="card-text text-muted">{{ event.location }} • {{ event.startDate }}</p>
 
             @if (event.availableSeats == 0) {
               <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>
