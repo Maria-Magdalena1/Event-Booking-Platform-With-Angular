@@ -11,22 +11,24 @@ import { HomeEvent } from '../../models/event/home-event';
   styleUrl: './home.css',
 })
 export class Home {
-  events = signal<HomeEvent[]>([]);
+  //events = signal<HomeEvent[]>([]);
 
   private eventService = inject(EventService);
 
-  constructor() {
-    this.loadEvents();
-  }
+  eventsResource = this.eventService.getAllEvents<HomeEvent>();
 
-  loadEvents() {
-    this.eventService.getAllEvents<HomeEvent>().subscribe({
-      next: (events) => {
-        this.events.set(events);
-      },
-      error: (error) => {
-        console.error('Error loading events: ', error);
-      },
-    });
-  }
+  //constructor() {
+  //  this.loadEvents();
+  //}
+
+  //loadEvents() {
+  //  this.eventService.getAllEvents<HomeEvent>().subscribe({
+  //  next: (events) => {
+  //  this.events.set(events);
+  // },
+  //error: (error) => {
+  //   console.error('Error loading events: ', error);
+  // },
+  //  });
+  //}
 }

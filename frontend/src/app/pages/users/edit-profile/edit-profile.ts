@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -15,7 +15,21 @@ import { UserService } from '../../../services/user.service';
   styleUrl: './edit-profile.css',
 })
 export class EditProfile {
-  user = signal<EditProfileUser | null>(null);
+  user = computed<EditProfileUser | null>(() => {
+    const currentUser = this.profileResource.value();
+
+    if (!currentUser) {
+      return null;
+    }
+
+    return {
+      id: currentUser.id,
+      username: currentUser.username,
+      email: currentUser.email,
+      name: currentUser.name ?? '',
+      age: currentUser.age ?? 0,
+    };
+  });
 
   profileModel = signal({
     username: '',
@@ -28,8 +42,20 @@ export class EditProfile {
   private userService = inject(UserService);
   private router = inject(Router);
 
+  profileResource = this.userService.getProfile();
+
   constructor() {
-    this.loadProfile();
+    effect(() => {
+      const currentUser = this.user();
+
+      if (currentUser) {
+        this.profileModel.set({
+          username: currentUser.username,
+          name: currentUser.name ?? '',
+          age: currentUser.age ?? 0,
+        });
+      }
+    });
   }
 
   profileForm = form(
@@ -87,29 +113,4 @@ export class EditProfile {
       },
     },
   );
-
-  loadProfile(): void {
-    this.userService.getProfile().subscribe({
-      next: (user) => {
-        const editUser: EditProfileUser = {
-          id: user.id,
-          username: user.username,
-          email: user.email,
-          name: user.name ?? '',
-          age: user.age ?? 0,
-        };
-        this.user.set(editUser);
-
-        this.profileModel.set({
-          username: user.username,
-          name: user.name ?? '',
-          age: user.age ?? 0,
-        });
-      },
-      error: (error) => {
-        this.errorMessage.set('Could not load profile');
-        console.error(error);
-      },
-    });
-  }
 }

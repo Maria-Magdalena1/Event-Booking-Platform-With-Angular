@@ -1,7 +1,11 @@
 <div class="container my-5">
   <div class="card shadow-lg p-4 bg-white rounded">
     <div class="card-body">
-      @if (event(); as currentEvent) {
+      @if (eventResource.isLoading()) {
+        <p class="text-center">Loading event...</p>
+      } @else if (eventResource.error()) {
+        <p class="text-center text-danger">Could not load event.</p>
+      } @else if (event(); as currentEvent) {
         <h1 class="text-center mb-4">{{ currentEvent.name }}</h1>
         <p class="text-muted text-center mb-4">{{ currentEvent.description }}</p>
 
@@ -42,7 +46,7 @@
           </div>
         </form>
       } @else {
-        <p class="text-center">Loading event...</p>
+        <p class="text-center">Event not found.</p>
       }
     </div>
   </div>

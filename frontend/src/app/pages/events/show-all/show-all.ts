@@ -13,7 +13,7 @@ import { AuthService } from '../../../services/auth.service';
   styleUrl: './show-all.css',
 })
 export class ShowAll {
-  events = signal<EventView[]>([]);
+  //events = signal<EventView[]>([]);
 
   successMessage = signal('');
   errorMessage = signal('');
@@ -21,30 +21,16 @@ export class ShowAll {
   private eventService = inject(EventService);
   private authService = inject(AuthService);
 
+  eventsResource = this.eventService.getAllEvents<EventView>();
+
   isAuthenticated(): boolean {
     return this.authService.isAuthenticated();
   }
 
-  constructor() {
-    this.loadEvents();
-  }
-
-  loadEvents(): void {
-    this.eventService.getAllEvents<EventView>().subscribe({
-      next: (events) => {
-        this.events.set(events);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.errorMessage.set('Could not load events.');
-        console.error('Could not load events.', error);
-      },
-    });
-  }
   deleteEvent(id: string): void {
     this.eventService.deleteEvent(id).subscribe({
       next: () => {
-        this.events.update((events) => events.filter((event) => event.id !== id));
-
+        this.eventsResource.update((events) => events?.filter((event) => event.id !== id) ?? []);
         this.successMessage.set('Event deleted successfully.');
         this.errorMessage.set('');
       },

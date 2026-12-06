@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -14,9 +14,7 @@ import { EventService } from '../../../services/event.service';
   templateUrl: './edit.html',
   styleUrl: './edit.css',
 })
-export class Edit implements OnInit {
-  event = signal<EditEvent | null>(null);
-
+export class Edit {
   errorMessage = signal('');
   errors = signal<Record<string, string>>({});
 
@@ -30,11 +28,13 @@ export class Edit implements OnInit {
     endDate: '',
   });
 
-  private eventId = '';
-
   private eventService = inject(EventService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+
+  private eventId = signal<string | undefined>(this.route.snapshot.paramMap.get('id') ?? undefined);
+  eventResource = this.eventService.getEventById<EditEvent>(this.eventId);
+  event = computed(() => this.eventResource.value() ?? null);
 
   eventForm = form(
     this.eventRequest,
@@ -58,7 +58,7 @@ export class Edit implements OnInit {
 
           try {
             const response = await firstValueFrom(
-              this.eventService.updateEvent(this.eventId, updatedEvent),
+              this.eventService.updateEvent(this.eventId()!, updatedEvent),
             );
 
             console.log('Event updated successfully!', response);
@@ -90,37 +90,27 @@ export class Edit implements OnInit {
     },
   );
 
-  ngOnInit(): void {
-    this.eventId = this.route.snapshot.paramMap.get('id') || '';
+  constructor() {
+    effect(() => {
+      const loadedEvent = this.eventResource.value();
 
-    if (this.eventId) {
-      this.loadEvent();
-    } else {
+      if (loadedEvent) {
+        const eventData: EditEvent = {
+          name: loadedEvent.name,
+          description: loadedEvent.description,
+          venue: loadedEvent.venue,
+          location: loadedEvent.location,
+          price: loadedEvent.price,
+          startDate: loadedEvent.startDate?.slice(0, 16) || '',
+          endDate: loadedEvent.endDate?.slice(0, 16) || '',
+        };
+
+        this.eventRequest.set(eventData);
+      }
+    });
+
+    if (!this.eventId()) {
       this.errorMessage.set('Invalid event ID.');
-    }
-  }
-
-  async loadEvent(): Promise<void> {
-    try {
-      const loadedEvent = await firstValueFrom<EditEvent>(
-        this.eventService.getEventById(this.eventId),
-      );
-
-      const eventData: EditEvent = {
-        name: loadedEvent.name,
-        description: loadedEvent.description,
-        venue: loadedEvent.venue,
-        location: loadedEvent.location,
-        price: loadedEvent.price,
-        startDate: loadedEvent.startDate?.slice(0, 16) || '',
-        endDate: loadedEvent.endDate?.slice(0, 16) || '',
-      };
-
-      this.eventRequest.set(eventData);
-      this.event.set(eventData);
-    } catch (error) {
-      console.error('Could not load event:', error);
-      this.errorMessage.set('Could not load event.');
     }
   }
 }
