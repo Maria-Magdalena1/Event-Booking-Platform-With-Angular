@@ -1,9 +1,8 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, Signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { CreatedEventsProfile } from '../models/event/created-events-profile';
-import { EventView } from '../models/event/event-view';
 import { EditEvent } from '../models/event/edit-event';
 import { CreateEvent } from '../models/event/create-event';
 
@@ -21,18 +20,22 @@ export class EventService {
     return this.http.post<Event>(`${this.apiUrl}/add-event`, event);
   }
 
-  getAllEvents(): Observable<EventView[]> {
-    return this.http.get<EventView[]>(this.apiUrl);
+  getAllEvents<T>() {
+    return httpResource<T[]>(() => this.apiUrl);
   }
 
   //events/id
-  getMyCreatedEvents(): Observable<CreatedEventsProfile[]> {
-    return this.http.get<CreatedEventsProfile[]>(`${this.apiUrl}/my-events`);
+  getMyCreatedEvents() {
+    return httpResource<CreatedEventsProfile[]>(() => `${this.apiUrl}/my-events`);
   }
 
   //pak vsichko
-  getEventById<T>(id: string): Observable<T> {
-    return this.http.get<T>(`${this.apiUrl}/${id}`);
+  getEventById<T>(id: Signal<string | undefined>) {
+    return httpResource<T>(() => {
+      const eventId = id();
+
+      return eventId ? `${this.apiUrl}/${eventId}` : undefined;
+    });
   }
 
   //tuk shte ni trqbva event s vsichko

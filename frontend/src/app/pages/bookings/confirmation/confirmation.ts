@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, signal, inject, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -13,42 +13,28 @@ import { BookingService } from '../../../services/booking.service';
   styleUrl: './confirmation.css',
 })
 export class Confirmation implements OnInit {
-  booking = signal<Booking | null>(null);
+  private route = inject(ActivatedRoute);
+  private bookingService = inject(BookingService);
+
+  private bookingId = signal<string | undefined>(undefined);
+
+  bookingResource = this.bookingService.getBookingById(this.bookingId);
+
+  booking = computed<Booking | null>(() => this.bookingResource.value() ?? null);
 
   errorMessage = signal('');
   isProcessing = signal(false);
 
-  private bookingId = '';
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
 
-  private route = inject(ActivatedRoute);
-  private bookingService = inject(BookingService);
-
-  async ngOnInit(): Promise<void> {
-    this.bookingId = this.route.snapshot.paramMap.get('id') || '';
-
-    if (this.bookingId) {
-      await this.loadBooking();
+    if (id) {
+      this.bookingId.set(id);
     } else {
       this.errorMessage.set('Invalid booking ID.');
     }
   }
 
-  async loadBooking(): Promise<void> {
-    try {
-      const booking = await firstValueFrom(this.bookingService.getBookingById(this.bookingId));
-
-      this.booking.set(booking);
-    } catch (error) {
-      console.error('Could not load booking:', error);
-
-      const message =
-        error instanceof HttpErrorResponse
-          ? error.error?.message || 'Could not load booking.'
-          : 'Could not load booking.';
-
-      this.errorMessage.set(message);
-    }
-  }
   async confirmBooking(): Promise<void> {
     await this.updateBookingStatus('confirm');
   }
@@ -63,10 +49,10 @@ export class Confirmation implements OnInit {
     try {
       const updatedBooking =
         action === 'confirm'
-          ? await firstValueFrom(this.bookingService.confirmBooking(this.bookingId))
-          : await firstValueFrom(this.bookingService.cancelBooking(this.bookingId));
+          ? await firstValueFrom(this.bookingService.confirmBooking(this.bookingId()!))
+          : await firstValueFrom(this.bookingService.cancelBooking(this.bookingId()!));
 
-      this.booking.set(updatedBooking);
+      this.bookingResource.update(() => updatedBooking);
     } catch (error) {
       console.error(`Could not ${action} booking:`, error);
 

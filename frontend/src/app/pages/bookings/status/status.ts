@@ -1,9 +1,6 @@
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, signal, inject, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
 
-import { BookingConfirmationResponse } from '../../../models/booking/booking-confirmation-response';
 import { BookingService } from '../../../services/booking.service';
 import { BookingConfirmation } from '../../../models/booking/booking-confirmation';
 
@@ -15,48 +12,38 @@ import { BookingConfirmation } from '../../../models/booking/booking-confirmatio
   styleUrl: './status.css',
 })
 export class Status implements OnInit {
-  booking = signal<BookingConfirmation | null>(null);
-
-  message = signal('');
-  errorMessage = signal('');
-
-  pdfFileName = signal('');
-  googleCalendarLink = signal('');
-
-  private bookingId = '';
-
   private route = inject(ActivatedRoute);
   private bookingService = inject(BookingService);
 
-  ngOnInit(): void {
-    this.bookingId = this.route.snapshot.paramMap.get('id') || '';
+  private bookingId = signal<string | undefined>(undefined);
 
-    if (this.bookingId) {
-      this.loadBooking();
-    } else {
-      this.errorMessage.set('Invalid booking ID.');
+  bookingResource = this.bookingService.getBookingConfirmation(this.bookingId);
+
+  booking = computed<BookingConfirmation | null>(
+    () => this.bookingResource.value()?.booking ?? null,
+  );
+
+  message = computed(() => this.bookingResource.value()?.message ?? '');
+
+  pdfFileName = computed(() => this.bookingResource.value()?.pdfFileName ?? '');
+
+  googleCalendarLink = computed(() => this.bookingResource.value()?.googleCalendarLink ?? '');
+
+  errorMessage = computed(() => {
+    const error = this.bookingResource.error();
+
+    if (error) {
+      return 'Could not load booking details.';
     }
-  }
 
-  async loadBooking(): Promise<void> {
-    try {
-      const response: BookingConfirmationResponse = await firstValueFrom(
-        this.bookingService.getBookingConfirmation(this.bookingId),
-      );
+    return '';
+  });
 
-      this.booking.set(response.booking);
-      this.message.set(response.message);
-      this.pdfFileName.set(response.pdfFileName);
-      this.googleCalendarLink.set(response.googleCalendarLink);
-    } catch (error) {
-      console.error('Could not load booking:', error);
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
 
-      const message =
-        error instanceof HttpErrorResponse
-          ? error.error?.message || 'Could not load booking details.'
-          : 'Could not load booking details.';
-
-      this.errorMessage.set(message);
+    if (id) {
+      this.bookingId.set(id);
     }
   }
 }

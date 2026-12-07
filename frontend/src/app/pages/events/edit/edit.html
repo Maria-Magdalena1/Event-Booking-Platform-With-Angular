@@ -1,5 +1,9 @@
 <div class="form-container">
-  @if (event()) {
+  @if (eventResource.isLoading()) {
+    <p class="text-center">Loading event...</p>
+  } @else if (eventResource.error()) {
+    <div class="alert alert-danger">Could not load event.</div>
+  } @else if (event()) {
     <h3 class="text-center mb-4 fw-bold">✏️ Edit Event</h3>
 
     <form [formRoot]="eventForm">
@@ -95,6 +99,6 @@
       </div>
     </form>
   } @else {
-    <p class="text-center">Loading event...</p>
+    <p class="text-center">Event not found.</p>
   }
 </div>

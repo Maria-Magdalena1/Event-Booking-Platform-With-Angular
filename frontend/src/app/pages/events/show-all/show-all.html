@@ -62,9 +62,15 @@
 <div class="container">
   <h2 class="fw-bold text-center mb-5">🎉 Upcoming Events</h2>
 
-  @if (events().length > 0) {
+  @if (eventsResource.isLoading()) {
+    <div class="text-center mt-5">
+      <p>Loading events...</p>
+    </div>
+  } @else if (eventsResource.error()) {
+    <div class="alert alert-danger text-center">Could not load events.</div>
+  } @else if (eventsResource.value()?.length) {
     <div class="row">
-      @for (ev of events(); track ev.id) {
+      @for (ev of eventsResource.value() ?? []; track ev.id) {
         <div class="col-md-4 mb-4">
           <div class="card event-card h-90">
             <div class="card-body">

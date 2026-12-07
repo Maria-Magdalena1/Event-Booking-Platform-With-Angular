@@ -1,11 +1,14 @@
 <div class="status-wrapper d-flex justify-content-center align-items-center">
   <div class="status-card">
-    <h2 class="card-title text-center">{{ message() }}</h2>
-
-    @if (booking(); as currentBooking) {
+    @if (bookingResource.isLoading()) {
+      <p class="text-center">Loading booking details...</p>
+    } @else if (bookingResource.error()) {
+      <p class="text-center text-danger">Could not load booking details.</p>
+    } @else if (booking(); as currentBooking) {
+      <h2 class="card-title text-center">{{ message() }}</h2>
       <div class="booking-info mt-3">
         <p>
-          <strong>CreatedEventsProfile:</strong> <span>{{ currentBooking.event.name }}</span>
+          <strong>Event:</strong> <span>{{ currentBooking.event.name }}</span>
         </p>
         <p>
           <strong>Seats Booked:</strong> <span>{{ currentBooking.seatsBooked }}</span>
@@ -34,6 +37,8 @@
           >Свали QR кода</a
         >
       }
+    } @else {
+      <p class="text-center">Booking not found.</p>
     }
     <a routerLink="/events" class="btn btn-home mt-4">Back to Events</a>
   </div>
