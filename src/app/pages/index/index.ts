@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
@@ -10,5 +10,5 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './index.css',
 })
 export class Index {
-  constructor(public authService: AuthService) {}
+  public authService = inject(AuthService);
 }

@@ -29,7 +29,7 @@
 
               <p class="card-text text-muted">{{ event.location }} • {{ event.startDate }}</p>
 
-              @if (event.availableSeats == 0) {
+              @if (event.availableSeats === 0) {
                 <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>
               } @else {
                 <a

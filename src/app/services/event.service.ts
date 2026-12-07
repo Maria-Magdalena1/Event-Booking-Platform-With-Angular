@@ -1,4 +1,4 @@
-import { Injectable, Signal } from '@angular/core';
+import { inject, Injectable, Signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -13,7 +13,7 @@ export class EventService {
   private apiUrl = 'http://localhost:8080/events';
   private baseUrl = 'http://localhost:8080';
 
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   //events/add-event
   addEvent(event: CreateEvent): Observable<Event> {

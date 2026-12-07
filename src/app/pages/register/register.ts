@@ -55,8 +55,11 @@ export class Register {
             this.registrationSuccessful.set('Registration successful');
 
             await this.router.navigate(['/login']);
-          } catch (error: any) {
-            this.errorMessage.set(error.error?.message || 'Registration failed. Please try again.');
+          } catch (error) {
+            this.errorMessage.set(
+              (error as { error: { message?: string } }).error?.message ||
+                'Registration failed. Please try again.',
+            );
           }
         },
       },

@@ -1,4 +1,4 @@
-import { Injectable, Signal } from '@angular/core';
+import { inject, Injectable, Signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -13,7 +13,7 @@ import { BookingRequest } from '../models/booking/booking-request';
 export class BookingService {
   private apiUrl = 'http://localhost:8080/bookings';
   // /analytics/dashboard
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   getMyBookings() {
     return httpResource<ProfileBooking[]>(() => `${this.apiUrl}/my-bookings`);

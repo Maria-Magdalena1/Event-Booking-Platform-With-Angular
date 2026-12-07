@@ -1,4 +1,4 @@
-import { Injectable, Signal } from '@angular/core';
+import { inject, Injectable, Signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { EditProfileUser } from '../models/user/edit-profile-user';
@@ -11,7 +11,7 @@ import { User } from '../models/user/user';
 export class UserService {
   private apiUrl = 'http://localhost:8080/user';
 
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   getProfile() {
     return httpResource<User>(() => `${this.apiUrl}/profile`);

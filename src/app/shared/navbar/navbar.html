@@ -39,7 +39,9 @@
 
         @if (authService.isAuthenticated()) {
           <li class="nav-item">
-            <a class="nav-link logout" (click)="logout()" style="cursor: pointer">Logout</a>
+            <button class="nav-link logout" (click)="logout()" style="cursor: pointer">
+              Logout
+            </button>
           </li>
         }
       </ul>
