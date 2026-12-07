@@ -2,7 +2,11 @@
   <div class="profile-card">
     <h2>Edit Profile</h2>
 
-    @if (user()) {
+    @if (profileResource.isLoading()) {
+      <p>Loading profile...</p>
+    } @else if (profileResource.error()) {
+      <p class="text-danger">Could not load profile.</p>
+    } @else if (user()) {
       <form [formRoot]="profileForm">
         <label for="username">Username:</label>
         <input type="text" id="username" [formField]="profileForm.username" />
@@ -41,7 +45,7 @@
         </div>
       </form>
     } @else {
-      <p>Loading profile...</p>
+      <p>Profile not found.</p>
     }
     <div style="margin-top: 15px; text-align: center">
       <a routerLink="/user/profile" class="btn btn-secondary">Back to Profile</a>

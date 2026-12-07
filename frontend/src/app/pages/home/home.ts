@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../services/event.service';
-import { Event } from '../../models/event';
+import { HomeEvent } from '../../models/event/home-event';
 
 @Component({
   selector: 'app-home',
@@ -10,23 +10,25 @@ import { Event } from '../../models/event';
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit {
-  events: Event[] = [];
+export class Home {
+  //events = signal<HomeEvent[]>([]);
 
-  constructor(private eventService: EventService) {}
+  private eventService = inject(EventService);
 
-  ngOnInit(): void {
-    this.loadEvents();
-  }
+  eventsResource = this.eventService.getAllEvents<HomeEvent>();
 
-  loadEvents() {
-    this.eventService.getAllEvents().subscribe({
-      next: (events) => {
-        this.events = events;
-      },
-      error: (error) => {
-        console.error('Error loading events: ', error);
-      },
-    });
-  }
+  //constructor() {
+  //  this.loadEvents();
+  //}
+
+  //loadEvents() {
+  //  this.eventService.getAllEvents<HomeEvent>().subscribe({
+  //  next: (events) => {
+  //  this.events.set(events);
+  // },
+  //error: (error) => {
+  //   console.error('Error loading events: ', error);
+  // },
+  //  });
+  //}
 }

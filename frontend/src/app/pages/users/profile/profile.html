@@ -6,7 +6,11 @@
   }
   <div class="d-flex justify-content-center mb-5">
     <div class="profile-card card text-center shadow-sm p-4" style="width: 22rem">
-      @if (user(); as currentUser) {
+      @if (profileResource.isLoading()) {
+        <p>Loading profile...</p>
+      } @else if (profileResource.error()) {
+        <p class="text-danger">Could not load profile.</p>
+      } @else if (user(); as currentUser) {
         <h2>{{ currentUser.username }}</h2>
         <p class="text-muted mb-3">{{ currentUser.email }}</p>
 
@@ -55,7 +59,11 @@
           data-bs-parent="#profileAccordion"
         >
           <div class="accordion-body">
-            @if (allUsers().length > 0) {
+            @if (allUsersResource.isLoading()) {
+              <p>Loading users...</p>
+            } @else if (allUsersResource.error()) {
+              <p class="text-danger">Could not load users.</p>
+            } @else if ((allUsersResource.value() ?? []).length > 0) {
               <div class="table-responsive">
                 <table class="table table-striped">
                   <thead>
@@ -68,7 +76,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    @for (u of allUsers(); track u.id) {
+                    @for (u of allUsersResource.value() ?? []; track u.id) {
                       <tr>
                         <td>{{ u.username }}</td>
                         <td>{{ u.email }}</td>
@@ -122,9 +130,13 @@
         data-bs-parent="#profileAccordion"
       >
         <div class="accordion-body">
-          @if (createdEvents().length > 0) {
+          @if (createdEventsResource.isLoading()) {
+            <p>Loading events...</p>
+          } @else if (createdEventsResource.error()) {
+            <p class="text-danger">Could not load your events.</p>
+          } @else if ((createdEventsResource.value() ?? []).length > 0) {
             <div class="row row-cols-1 row-cols-md-2 g-4">
-              @for (event of createdEvents(); track event.id) {
+              @for (event of createdEventsResource.value() ?? []; track event.id) {
                 <div class="col">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
@@ -177,9 +189,13 @@
         data-bs-parent="#profileAccordion"
       >
         <div class="accordion-body">
-          @if (bookings().length > 0) {
+          @if (bookingsResource.isLoading()) {
+            <p>Loading bookings...</p>
+          } @else if (bookingsResource.error()) {
+            <p class="text-danger">Could not load your bookings.</p>
+          } @else if ((bookingsResource.value() ?? []).length > 0) {
             <div class="row row-cols-1 row-cols-md-2 g-4">
-              @for (booking of bookings(); track booking.id) {
+              @for (booking of bookingsResource.value() ?? []; track booking.id) {
                 <div class="col">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">

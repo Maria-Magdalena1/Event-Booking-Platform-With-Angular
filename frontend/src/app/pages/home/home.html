@@ -16,29 +16,37 @@
 <section class="featured-events text-center py-5">
   <div class="container">
     <h2 class="mb-4">Upcoming Events</h2>
-    <div class="d-flex flex-wrap justify-content-center gap-4">
-      @for (event of events; track event.id) {
-        <div class="card" style="width: 18rem">
-          <div class="card-body">
-            <h5 class="card-title">{{ event.name }}</h5>
+    @if (eventsResource.isLoading()) {
+      <p>Loading events...</p>
+    } @else if (eventsResource.error()) {
+      <p class="text-danger">Could not load events.</p>
+    } @else if (eventsResource.value()?.length) {
+      <div class="d-flex flex-wrap justify-content-center gap-4">
+        @for (event of eventsResource.value() ?? []; track event.id) {
+          <div class="card" style="width: 18rem">
+            <div class="card-body">
+              <h5 class="card-title">{{ event.name }}</h5>
 
-            <p class="card-text text-muted">{{ event.location }} • {{ event.date }}</p>
+              <p class="card-text text-muted">{{ event.location }} • {{ event.startDate }}</p>
 
-            @if (event.availableSeats == 0) {
-              <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>
-            } @else {
-              <a
-                [routerLink]="['/bookings/create', event.id]"
-                [queryParams]="{ from: '/events' }"
-                class="btn btn-primary w-100 mt-2"
-              >
-                Book Now
-              </a>
-            }
+              @if (event.availableSeats == 0) {
+                <span class="text-danger fw-bold d-block text-center mt-2"> Sold Out </span>
+              } @else {
+                <a
+                  [routerLink]="['/bookings/create', event.id]"
+                  [queryParams]="{ from: '/events' }"
+                  class="btn btn-primary w-100 mt-2"
+                >
+                  Book Now
+                </a>
+              }
+            </div>
           </div>
-        </div>
-      }
-    </div>
+        }
+      </div>
+    } @else {
+      <p>No upcoming events available.</p>
+    }
   </div>
 </section>
 

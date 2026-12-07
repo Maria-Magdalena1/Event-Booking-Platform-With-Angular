@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, Signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { EditProfileUser } from '../models/user/edit-profile-user';
 
@@ -13,12 +13,12 @@ export class UserService {
 
   constructor(private http: HttpClient) {}
 
-  getProfile(): Observable<User> {
-    return this.http.get<User>(`${this.apiUrl}/profile`);
+  getProfile() {
+    return httpResource<User>(() => `${this.apiUrl}/profile`);
   }
 
-  getAllUsers(): Observable<User[]> {
-    return this.http.get<User[]>(`${this.apiUrl}/all`);
+  getAllUsers(isAdmin: Signal<boolean>) {
+    return httpResource<User[]>(() => (isAdmin() ? `${this.apiUrl}/all` : undefined));
   }
 
   updateProfile(user: EditProfileUser): Observable<User> {
