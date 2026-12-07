@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { RegisterRequest } from '../models/user/register-request';
@@ -12,7 +12,7 @@ export class AuthService {
 
   isAuthenticated = signal(false);
 
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   register(registerRequest: RegisterRequest): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/register`, registerRequest);
