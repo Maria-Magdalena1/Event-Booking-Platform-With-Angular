@@ -10,7 +10,7 @@ import { firstValueFrom } from 'rxjs';
   standalone: true,
   imports: [RouterLink, FormField, FormRoot],
   templateUrl: './register.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../shared/event-register-login-form.css',
 })
 export class Register {

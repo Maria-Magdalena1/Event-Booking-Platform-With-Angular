@@ -8,7 +8,7 @@ import { HomeEvent } from '../../models/event/home-event';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './home.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './home.css',
 })
 export class Home {

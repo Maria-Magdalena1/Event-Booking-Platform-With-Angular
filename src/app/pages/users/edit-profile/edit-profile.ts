@@ -19,7 +19,7 @@ import { UserService } from '../../../services/user.service';
   standalone: true,
   imports: [RouterLink, FormField, FormRoot],
   templateUrl: './edit-profile.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './edit-profile.css',
 })
 export class EditProfile {

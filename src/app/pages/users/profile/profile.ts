@@ -14,7 +14,7 @@ import { AuthService } from '../../../services/auth.service';
   standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './profile.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './profile.css',
 })
 export class Profile {

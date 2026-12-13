@@ -7,7 +7,7 @@ import { Navbar } from './shared/navbar/navbar';
   standalone: true,
   imports: [RouterOutlet, Navbar],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.css',
 })
 export class App {

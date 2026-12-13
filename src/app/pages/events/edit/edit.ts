@@ -19,7 +19,7 @@ import { EventService } from '../../../services/event.service';
   standalone: true,
   imports: [RouterLink, FormField, FormRoot],
   templateUrl: './edit.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './edit.css',
 })
 export class Edit {

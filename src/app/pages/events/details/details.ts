@@ -10,7 +10,7 @@ import { EventService } from '../../../services/event.service';
   standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './details.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../../shared/event-form.css',
 })
 export class Details {

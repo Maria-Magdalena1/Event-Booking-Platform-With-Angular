@@ -17,7 +17,7 @@ import { BookingService } from '../../../services/booking.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './confirmation.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './confirmation.css',
 })
 export class Confirmation implements OnInit {

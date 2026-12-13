@@ -12,7 +12,7 @@ import { EventService } from '../../../services/event.service';
   standalone: true,
   imports: [RouterLink, FormRoot, FormField],
   templateUrl: './add.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './add.css',
 })
 export class Add {

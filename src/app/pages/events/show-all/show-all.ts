@@ -10,7 +10,7 @@ import { AuthService } from '../../../services/auth.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './show-all.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './show-all.css',
 })
 export class ShowAll {

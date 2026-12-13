@@ -23,7 +23,7 @@ import { BookingService } from '../../../services/booking.service';
   standalone: true,
   imports: [RouterLink, FormRoot, FormField],
   templateUrl: './form.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../../shared/event-form.css',
 })
 export class Form implements OnInit {

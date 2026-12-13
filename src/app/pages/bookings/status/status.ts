@@ -16,7 +16,7 @@ import { BookingConfirmation } from '../../../models/booking/booking-confirmatio
   standalone: true,
   imports: [RouterLink],
   templateUrl: './status.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './status.css',
 })
 export class Status implements OnInit {

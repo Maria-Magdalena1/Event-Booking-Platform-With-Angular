@@ -7,7 +7,7 @@ import { AnalyticsService } from '../../services/analytics.service';
   standalone: true,
   imports: [DecimalPipe],
   templateUrl: './admin.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './admin.css',
 })
 export class Admin {
