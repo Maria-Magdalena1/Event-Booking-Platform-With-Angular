@@ -1,4 +1,11 @@
-import { Component, OnInit, signal, inject, computed } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  signal,
+  inject,
+  computed,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { BookingService } from '../../../services/booking.service';
@@ -9,6 +16,7 @@ import { BookingConfirmation } from '../../../models/booking/booking-confirmatio
   standalone: true,
   imports: [RouterLink],
   templateUrl: './status.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './status.css',
 })
 export class Status implements OnInit {

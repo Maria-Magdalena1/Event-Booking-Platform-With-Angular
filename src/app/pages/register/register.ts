@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { form, FormField, FormRoot, required, minLength, maxLength } from '@angular/forms/signals';
 import { RegisterRequest } from '../../models/user/register-request';
@@ -10,6 +10,7 @@ import { firstValueFrom } from 'rxjs';
   standalone: true,
   imports: [RouterLink, FormField, FormRoot],
   templateUrl: './register.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: '../../shared/event-register-login-form.css',
 })
 export class Register {

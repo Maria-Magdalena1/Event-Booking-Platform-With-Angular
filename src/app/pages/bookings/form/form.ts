@@ -1,4 +1,11 @@
-import { Component, OnInit, signal, inject, computed } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  signal,
+  inject,
+  computed,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormRoot, FormField, min } from '@angular/forms/signals';
@@ -16,6 +23,7 @@ import { BookingService } from '../../../services/booking.service';
   standalone: true,
   imports: [RouterLink, FormRoot, FormField],
   templateUrl: './form.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: '../../../shared/event-form.css',
 })
 export class Form implements OnInit {

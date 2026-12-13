@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
@@ -12,6 +12,7 @@ import { EventService } from '../../../services/event.service';
   standalone: true,
   imports: [RouterLink, FormRoot, FormField],
   templateUrl: './add.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './add.css',
 })
 export class Add {
