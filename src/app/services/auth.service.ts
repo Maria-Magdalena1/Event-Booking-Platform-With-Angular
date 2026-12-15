@@ -8,7 +8,7 @@ import { LoginRequest } from '../models/user/login-request';
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080';
+  private apiUrl = '/api';
 
   isAuthenticated = signal(false);
 
