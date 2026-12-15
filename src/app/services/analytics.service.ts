@@ -6,7 +6,7 @@ import { DashboardData } from '../models/profile/dashboard-data';
   providedIn: 'root',
 })
 export class AnalyticsService {
-  private apiUrl = 'http://localhost:8080/admin/analytics';
+  private apiUrl = '/api/admin/analytics';
 
   getDashboard() {
     return httpResource<DashboardData>(() => `${this.apiUrl}/dashboard`);
