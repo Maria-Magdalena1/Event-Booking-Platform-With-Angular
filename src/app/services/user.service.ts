@@ -9,7 +9,7 @@ import { User } from '../models/user/user';
   providedIn: 'root',
 })
 export class UserService {
-  private apiUrl = 'http://localhost:8080/user';
+  private apiUrl = '/api/user';
 
   private http = inject(HttpClient);
 

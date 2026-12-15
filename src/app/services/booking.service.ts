@@ -11,7 +11,7 @@ import { BookingRequest } from '../models/booking/booking-request';
   providedIn: 'root',
 })
 export class BookingService {
-  private apiUrl = 'http://localhost:8080/bookings';
+  private apiUrl = '/api/bookings';
   // /analytics/dashboard
   private http = inject(HttpClient);
 

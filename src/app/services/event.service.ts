@@ -10,8 +10,8 @@ import { CreateEvent } from '../models/event/create-event';
   providedIn: 'root',
 })
 export class EventService {
-  private apiUrl = 'http://localhost:8080/events';
-  private baseUrl = 'http://localhost:8080';
+  private apiUrl = '/api/events';
+  private baseUrl = '/api';
 
   private http = inject(HttpClient);
 

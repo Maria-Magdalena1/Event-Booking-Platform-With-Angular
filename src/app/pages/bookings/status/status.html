@@ -23,7 +23,7 @@
 
       @if (pdfFileName()) {
         <div>
-          <a [href]="'http://localhost:8080/bookings/download/' + pdfFileName" target="_blank">
+          <a [href]="'/api/bookings/download/' + pdfFileName" target="_blank">
             Download your booking PDF
           </a>
         </div>
@@ -31,9 +31,7 @@
 
       @if (currentBooking.qrCodeBase64) {
         <img [src]="'data:image/png;base64,' + currentBooking.qrCodeBase64" alt="QR Code" />
-        <a
-          [href]="'http://localhost:8080/api/user/bookings/download/' + currentBooking.id"
-          download="booking.png"
+        <a [href]="'/api/api/user/bookings/download/' + currentBooking.id" download="booking.png"
           >Свали QR кода</a
         >
       }
