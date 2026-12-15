@@ -1,4 +1,11 @@
-import { Component, OnInit, signal, inject, computed } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  signal,
+  inject,
+  computed,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -10,6 +17,7 @@ import { BookingService } from '../../../services/booking.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './confirmation.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './confirmation.css',
 })
 export class Confirmation implements OnInit {

@@ -1,4 +1,11 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -12,6 +19,7 @@ import { UserService } from '../../../services/user.service';
   standalone: true,
   imports: [RouterLink, FormField, FormRoot],
   templateUrl: './edit-profile.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './edit-profile.css',
 })
 export class EditProfile {

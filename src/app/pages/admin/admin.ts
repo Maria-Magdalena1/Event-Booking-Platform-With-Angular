@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Location, DecimalPipe } from '@angular/common';
 import { AnalyticsService } from '../../services/analytics.service';
 
@@ -7,6 +7,7 @@ import { AnalyticsService } from '../../services/analytics.service';
   standalone: true,
   imports: [DecimalPipe],
   templateUrl: './admin.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './admin.css',
 })
 export class Admin {

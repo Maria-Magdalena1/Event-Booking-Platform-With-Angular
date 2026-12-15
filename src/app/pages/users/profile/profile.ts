@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
@@ -14,6 +14,7 @@ import { AuthService } from '../../../services/auth.service';
   standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './profile.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './profile.css',
 })
 export class Profile {
