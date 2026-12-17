@@ -15,13 +15,13 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      @if (isLoginPage) {
+      @if (isLoginPage()) {
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
             <a class="nav-link" routerLink="/register">Register</a>
           </li>
         </ul>
-      } @else if (isRegisterPage) {
+      } @else if (isRegisterPage()) {
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
             <a class="nav-link" routerLink="/login">Login</a>
@@ -45,7 +45,7 @@
 
         <!-- v home ne moje da se vliza ako ne si se lognal !!!!!!!-->
         <ul class="navbar-nav">
-          @if (authService.isAuthenticated() && isEventsPage) {
+          @if (authService.isAuthenticated() && isEventsPage()) {
             <li class="nav-item me-3">
               <a routerLink="/events/add-event" class="add-btn"> + Add Event </a>
             </li>

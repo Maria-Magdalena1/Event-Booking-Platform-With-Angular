@@ -1,5 +1,5 @@
-import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { Router, RouterLink, isActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -7,7 +7,6 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './navbar.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './navbar.css',
 })
 export class Navbar implements OnInit {
@@ -34,15 +33,15 @@ export class Navbar implements OnInit {
     });
   }
 
-  get isLoginPage(): boolean {
-    return this.router.url.startsWith('/login');
-  }
+  public isLoginPage = isActive('/login', this.router, {
+    paths: 'exact',
+  });
 
-  get isRegisterPage(): boolean {
-    return this.router.url.startsWith('/register');
-  }
+  public isRegisterPage = isActive('/register', this.router, {
+    paths: 'exact',
+  });
 
-  get isEventsPage(): boolean {
-    return this.router.url === '/events';
-  }
+  public isEventsPage = isActive('/events', this.router, {
+    paths: 'exact',
+  });
 }
