@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { EventView } from '../../../models/event/event-view';
@@ -10,7 +10,6 @@ import { AuthService } from '../../../services/auth.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './show-all.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './show-all.css',
 })
 export class ShowAll {

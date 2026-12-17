@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../services/event.service';
 import { HomeEvent } from '../../models/event/home-event';
@@ -8,7 +8,6 @@ import { HomeEvent } from '../../models/event/home-event';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './home.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.css',
 })
 export class Home {

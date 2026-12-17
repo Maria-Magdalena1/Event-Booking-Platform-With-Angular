@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
@@ -10,7 +10,6 @@ import { EventService } from '../../../services/event.service';
   standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './details.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../../shared/event-form.css',
 })
 export class Details {

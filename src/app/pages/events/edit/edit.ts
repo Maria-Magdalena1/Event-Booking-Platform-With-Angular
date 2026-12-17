@@ -1,11 +1,4 @@
-import {
-  Component,
-  computed,
-  effect,
-  inject,
-  signal,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -19,7 +12,6 @@ import { EventService } from '../../../services/event.service';
   standalone: true,
   imports: [RouterLink, FormField, FormRoot],
   templateUrl: './edit.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './edit.css',
 })
 export class Edit {
