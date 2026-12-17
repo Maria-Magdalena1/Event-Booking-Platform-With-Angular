@@ -33,4 +33,16 @@ export class Navbar implements OnInit {
       },
     });
   }
+
+  get isLoginPage(): boolean {
+    return this.router.url.startsWith('/login');
+  }
+
+  get isRegisterPage(): boolean {
+    return this.router.url.startsWith('/register');
+  }
+
+  get isEventsPage(): boolean {
+    return this.router.url === '/events';
+  }
 }

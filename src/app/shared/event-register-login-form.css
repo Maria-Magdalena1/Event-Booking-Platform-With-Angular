@@ -91,38 +91,6 @@ body::before {
   pointer-events: none;
 }
 
-.navbar {
-  background-color: #ffb07c !important;
-  position: static;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  padding: 10px 20px;
-  z-index: 10;
-}
-
-.navbar .navbar-brand {
-  color: white !important;
-  font-weight: 700;
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.navbar .nav-link {
-  color: white !important;
-  font-weight: 600;
-  font-size: 1rem;
-  margin-right: 15px;
-  transition:
-    color 0.3s ease,
-    background 0.3s ease;
-  border-radius: 6px;
-  padding: 5px 10px;
-}
-
-.navbar .navbar-brand:hover {
-  color: #fff5ed !important;
-  background: rgba(255, 255, 255, 0.1);
-}
-
 @media (max-width: 992px) {
   .register-card {
     padding: 30px;
