@@ -194,16 +194,6 @@ nav.navbar .navbar-nav .nav-item:last-child .nav-link {
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-footer {
-  background-color: #ffb07c;
-  color: white;
-  padding: 20px 0;
-  text-align: center;
-  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
 h2 {
   color: var(--dark-peach);
   text-shadow: 0 0 6px rgba(255, 192, 203, 0.4);
@@ -312,8 +302,4 @@ h2 {
     padding: 5px 12px;
   }
 
-  footer {
-    font-size: 0.9rem;
-    padding: 15px 0;
-  }
 }

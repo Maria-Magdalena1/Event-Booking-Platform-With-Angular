@@ -97,16 +97,6 @@ section.container p {
   color: #ff9460;
 }
 
-footer {
-  background-color: #ffb07c;
-  color: white;
-  padding: 20px 0;
-  text-align: center;
-  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
 @media (max-width: 992px) {
   section.text-center.bg-light {
     padding: 80px 20px;
