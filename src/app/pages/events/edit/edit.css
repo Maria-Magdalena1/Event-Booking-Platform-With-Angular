@@ -1,10 +1,8 @@
 :root {
-  --main-peach: #ffb07c;
-  --dark-peach: #ff9460;
-  --soft-cream: #fce7dc;
-  --warm-sand: #f6dccb;
-  --form-peach: #ffe6d8;
-  --text-dark: #333333;
+  --edit-main-peach: #ffb07c;
+  --edit-dark-peach: #ff9460;
+  --edit-soft-cream: #fce7dc;
+  --edit-warm-sand: #f6dccb;
 }
 
 .form-container {

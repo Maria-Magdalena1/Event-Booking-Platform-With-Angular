@@ -1,3 +1,18 @@
+:root {
+  --main-peach: #ffd5b5;
+  --dark-peach: #ffb07c;
+  --soft-cream: #fff5ed;
+  --soft-cream-light: #fffaf0;
+  --form-peach: #ffe6d8;
+  --warm-sand: #f8ede3;
+  --text-dark: #333333;
+  --btn-hover: #ff8c50;
+
+  --status-confirmed: #28a745;
+  --status-cancelled: #dc3545;
+  --status-pending: #ffc107;
+}
+
 html,
 body {
   min-height: 100%;

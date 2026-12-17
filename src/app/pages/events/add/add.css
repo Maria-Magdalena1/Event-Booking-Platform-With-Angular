@@ -1,10 +1,4 @@
 :root {
-  --main-peach: #ffd5b5;
-  --dark-peach: #ffb07c;
-  --soft-cream: #fff5ed;
-  --warm-sand: #f8ede3;
-  --form-peach: #ffe6d8;
-  --text-dark: #333333;
   --border-radius: 20px;
   --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }

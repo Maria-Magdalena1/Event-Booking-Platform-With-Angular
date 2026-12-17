@@ -1,12 +1,3 @@
-:root {
-  --main-peach: #ffd5b5;
-  --dark-peach: #ffb07c;
-  --soft-cream: #fff5ed;
-  --warm-sand: #f8ede3;
-  --form-peach: #ffe6d8;
-  --text-dark: #333333;
-}
-
 .container {
   max-width: 900px;
   margin: 0 auto;
