@@ -23,23 +23,6 @@ body {
   color: var(--text-dark);
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 245, 237, 0.6);
-  backdrop-filter: blur(3px);
-  z-index: 0;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
 .form-wrapper {
   background-color: var(--form-peach);
   border-radius: var(--border-radius);

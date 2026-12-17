@@ -7,34 +7,6 @@
   --text-dark: #333333;
 }
 
-body {
-  background: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169')
-    no-repeat center center fixed;
-  background-size: cover;
-  font-family: 'Poppins', sans-serif;
-  color: #333;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(2px);
-  z-index: 0;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
 .home-btn,
 .add-btn {
   background-color: var(--dark-peach);
@@ -106,7 +78,7 @@ body > * {
   font-size: 1rem;
 }
 
-.event-card .card-footer {
+.event-card {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -137,7 +109,7 @@ body > * {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.event-card .card-footer button.delete-btn {
+.event-card button.delete-btn {
   background-color: #e57373;
   color: #fff;
 }

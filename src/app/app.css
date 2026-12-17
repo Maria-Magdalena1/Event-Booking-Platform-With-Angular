@@ -1,4 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
 footer {
+  width: 100%;
   background-color: #ffb07c;
   color: white;
   padding: 20px 0;
@@ -6,5 +17,4 @@ footer {
   box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
   font-weight: 600;
   transition: color 0.3s ease;
-  margin-top: auto;
 }
